@@ -35,5 +35,13 @@ jobs:
         # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Test with pytest
+      shell: python
       run: |
-        pytest
+        import subprocess
+        import sys
+        
+        result = subprocess.run([sys.executable, "-m", "pytest"], check=False)
+        if result.returncode == 5:
+            print("::notice title=No tests collected::This learning repository has no tests yet.")
+        else:
+            sys.exit(result.returncode)
